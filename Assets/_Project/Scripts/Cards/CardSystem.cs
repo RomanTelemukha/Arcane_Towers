@@ -74,7 +74,7 @@ namespace ArcaneTowers
 
         private void OnValidate()
         {
-            if (deck.Count != DeckSize)
+            if (deck.Count > 0 && deck.Count != DeckSize)
                 Debug.LogWarning($"{name}: deck should contain exactly {DeckSize} cards (has {deck.Count}).", this);
         }
     }

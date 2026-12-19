@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abd4b5d8152ca487180bf66ac15ca230, type: 3}
+  m_Name: Unit_Warrior
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UnitData
+  displayName: Warrior
+  icon: {fileID: 21300000, guid: c8801e11c77fbc4ddba23a23b518d779, type: 3}
+  cost: 3
+  description: Melee ground unit with balanced HP and damage.
+  playSfx: {fileID: 0}
+  prefab: {fileID: 563517011312095101, guid: cbc494f8ac06e2d33b475d72d910e465, type: 3}
+  count: 1
+  maxHp: 700
+  damage: 90
+  attackCooldown: 1.1
+  attackRange: 0.4
+  detectionRange: 4
+  moveSpeed: 1.2
+  isFlying: 0
+  canTarget: 5
+  projectilePrefab: {fileID: 0}
+  attackSfx: {fileID: 0}

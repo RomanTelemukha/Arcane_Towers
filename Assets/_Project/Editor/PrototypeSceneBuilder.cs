@@ -71,14 +71,22 @@ namespace ArcaneTowers.Editor
             SpriteSet sprites = BuildSprites();
             AnimatorController unitAnimator = BuildUnitAnimatorController();
             PrefabSet prefabs = BuildPrefabs(sprites, unitAnimator, font);
-            List<CardData> deck = BuildCardAssets(sprites, prefabs);
-
-            Scene scene = BuildBattleScene(sprites, prefabs, deck, font);
-            EditorSceneManager.SaveScene(scene, BattleScenePath);
-            EnsureSceneInBuildSettings(BattleScenePath);
+            BuildCardAssets(sprites, prefabs);
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
+
+            // Create the new scene first (NewScene can unload unreferenced in-memory assets),
+            // then load fresh asset references from AssetDatabase so none are stale/destroyed.
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            sprites = LoadSprites();
+            prefabs = LoadPrefabs();
+            List<CardData> deck = LoadDeck();
+
+            PopulateBattleScene(sprites, prefabs, deck, font);
+            EditorSceneManager.SaveScene(scene, BattleScenePath);
+            EnsureSceneInBuildSettings(BattleScenePath);
+            AssetDatabase.SaveAssets();
 
             int warnings = ValidateAndLogSummary(deck, prefabs, scene);
             if (warnings == 0)
@@ -1125,14 +1133,63 @@ namespace ArcaneTowers.Editor
             return asset;
         }
 
+        private static SpriteSet LoadSprites()
+        {
+            return new SpriteSet
+            {
+                Square = AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesDir}/Sprite_Square.png"),
+                BarFill = AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesDir}/Sprite_BarFill.png"),
+                Ring = AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesDir}/Sprite_Ring.png"),
+                Warrior = AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesDir}/Sprite_Warrior.png"),
+                Archer = AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesDir}/Sprite_Archer.png"),
+                Golem = AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesDir}/Sprite_Golem.png"),
+                Drone = AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesDir}/Sprite_Drone.png"),
+                Fireball = AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesDir}/Sprite_Fireball.png"),
+                Heal = AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesDir}/Sprite_Heal.png"),
+                SideTower = AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesDir}/Sprite_SideTower.png"),
+                Fortress = AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesDir}/Sprite_Fortress.png"),
+                Ruins = AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesDir}/Sprite_Ruins.png"),
+                Projectile = AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesDir}/Sprite_Projectile.png"),
+            };
+        }
+
+        private static PrefabSet LoadPrefabs()
+        {
+            return new PrefabSet
+            {
+                HealthBar = AssetDatabase.LoadAssetAtPath<GameObject>($"{UiPrefabsDir}/HealthBar.prefab"),
+                CardView = AssetDatabase.LoadAssetAtPath<GameObject>($"{UiPrefabsDir}/CardView.prefab"),
+                Projectile = AssetDatabase.LoadAssetAtPath<GameObject>($"{ProjectilesPrefabsDir}/Projectile.prefab")?.GetComponent<Projectile>(),
+                FireballVfx = AssetDatabase.LoadAssetAtPath<GameObject>($"{VfxPrefabsDir}/VFX_Fireball.prefab"),
+                HealVfx = AssetDatabase.LoadAssetAtPath<GameObject>($"{VfxPrefabsDir}/VFX_Heal.prefab"),
+                Warrior = AssetDatabase.LoadAssetAtPath<GameObject>($"{UnitsPrefabsDir}/Unit_Warrior.prefab")?.GetComponent<Unit>(),
+                Archer = AssetDatabase.LoadAssetAtPath<GameObject>($"{UnitsPrefabsDir}/Unit_Archer.prefab")?.GetComponent<Unit>(),
+                Golem = AssetDatabase.LoadAssetAtPath<GameObject>($"{UnitsPrefabsDir}/Unit_Golem.prefab")?.GetComponent<Unit>(),
+                Drone = AssetDatabase.LoadAssetAtPath<GameObject>($"{UnitsPrefabsDir}/Unit_Drone.prefab")?.GetComponent<Unit>(),
+                SideTower = AssetDatabase.LoadAssetAtPath<GameObject>($"{BuildingsPrefabsDir}/Tower_Side.prefab"),
+                Fortress = AssetDatabase.LoadAssetAtPath<GameObject>($"{BuildingsPrefabsDir}/Tower_Fortress.prefab"),
+            };
+        }
+
+        private static List<CardData> LoadDeck()
+        {
+            return new List<CardData>
+            {
+                AssetDatabase.LoadAssetAtPath<UnitData>($"{UnitsDataDir}/Unit_Warrior.asset"),
+                AssetDatabase.LoadAssetAtPath<UnitData>($"{UnitsDataDir}/Unit_Archer.asset"),
+                AssetDatabase.LoadAssetAtPath<UnitData>($"{UnitsDataDir}/Unit_Golem.asset"),
+                AssetDatabase.LoadAssetAtPath<UnitData>($"{UnitsDataDir}/Unit_Drone.asset"),
+                AssetDatabase.LoadAssetAtPath<SpellData>($"{SpellsDataDir}/Spell_Fireball.asset"),
+                AssetDatabase.LoadAssetAtPath<SpellData>($"{SpellsDataDir}/Spell_Heal.asset"),
+            };
+        }
+
         // ====================================================================
         // 5. BATTLE SCENE
         // ====================================================================
 
-        private static Scene BuildBattleScene(SpriteSet sprites, PrefabSet prefabs, List<CardData> deck, TMP_FontAsset font)
+        private static void PopulateBattleScene(SpriteSet sprites, PrefabSet prefabs, List<CardData> deck, TMP_FontAsset font)
         {
-            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-
             // Camera
             var camGo = new GameObject("Main Camera");
             camGo.tag = "MainCamera";
@@ -1241,8 +1298,6 @@ namespace ArcaneTowers.Editor
 
             // HUD Canvas + UIManager
             BuildHudCanvas(sprites, prefabs, playerEnergy, playerController, font);
-
-            return scene;
         }
 
         private static Lane CreateLane(string name, float x, Transform parent)
@@ -1610,8 +1665,15 @@ namespace ArcaneTowers.Editor
         {
             int warnings = 0;
 
-            foreach (CardData card in deck)
+            for (int i = 0; i < deck.Count; i++)
             {
+                CardData card = deck[i];
+                if (card == null)
+                {
+                    Debug.LogWarning($"[PrototypeSceneBuilder] Deck card at index {i} is null or destroyed.");
+                    warnings++;
+                    continue;
+                }
                 warnings += CheckRef(card, "icon", card.name);
                 if (card is UnitData) warnings += CheckRef(card, "prefab", card.name);
             }
