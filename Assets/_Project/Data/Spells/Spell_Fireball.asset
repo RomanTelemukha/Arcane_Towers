@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Spell_Fireball
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.SpellData
   displayName: Fireball
-  icon: {fileID: 21300000, guid: 87b36e2aefa34d82a948e479d76a3ec4, type: 3}
+  icon: {fileID: -24568505368720062, guid: 6d1fcfe6bbcc99fc885c8c2dc31c21dd, type: 3}
   cost: 4
   description: Deals area damage to all enemy units and buildings.
   playSfx: {fileID: 0}

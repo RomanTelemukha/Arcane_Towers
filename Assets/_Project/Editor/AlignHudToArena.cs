@@ -44,7 +44,8 @@ namespace ArcaneTowers.Editor
                 return;
             }
 
-            Camera cam = Camera.main ?? Object.FindAnyObjectByType<Camera>();
+            Camera cam = Camera.main;
+            if (cam == null) cam = Object.FindAnyObjectByType<Camera>();
             Arena arena = Object.FindAnyObjectByType<Arena>();
             UIManager uiManager = Object.FindAnyObjectByType<UIManager>();
 
