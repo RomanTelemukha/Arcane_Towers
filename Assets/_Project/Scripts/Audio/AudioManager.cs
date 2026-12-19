@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace ArcaneTowers
@@ -6,7 +7,8 @@ namespace ArcaneTowers
     /// Background music + one-shot sound effects.
     /// Any script can call <see cref="PlaySfx"/>; missing clips are simply ignored.
     /// </summary>
-    public class AudioManager : MonoBehaviour
+    [AutoStaticsCleanup]
+    public partial class AudioManager : MonoBehaviour
     {
         private static AudioManager instance;
 

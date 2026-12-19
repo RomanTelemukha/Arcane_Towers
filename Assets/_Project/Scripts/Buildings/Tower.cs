@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace ArcaneTowers
@@ -14,7 +15,8 @@ namespace ArcaneTowers
     /// Attacks the nearest enemy (ground or air) inside its range.
     /// </summary>
     [RequireComponent(typeof(Health))]
-    public class Tower : MonoBehaviour
+    [AutoStaticsCleanup]
+    public partial class Tower : MonoBehaviour
     {
         public static readonly List<Tower> All = new();
         public static event System.Action<Tower> AnyDestroyed;

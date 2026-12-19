@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace ArcaneTowers
@@ -8,7 +9,8 @@ namespace ArcaneTowers
     /// Keeps a static registry so targets can be found without physics.
     /// Initialized by its owner (Unit or Tower) through <see cref="Init"/>.
     /// </summary>
-    public class Health : MonoBehaviour
+    [AutoStaticsCleanup]
+    public partial class Health : MonoBehaviour
     {
         public static readonly List<Health> All = new();
 

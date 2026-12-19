@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -21,7 +22,8 @@ namespace ArcaneTowers
     /// - Fortress destroyed  -> match ends immediately.
     /// - Time is up          -> more destroyed enemy towers wins, then more total HP, otherwise draw.
     /// </summary>
-    public class GameManager : MonoBehaviour
+    [AutoStaticsCleanup]
+    public partial class GameManager : MonoBehaviour
     {
         public static GameManager Instance { get; private set; }
 

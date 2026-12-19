@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace ArcaneTowers
@@ -6,7 +7,8 @@ namespace ArcaneTowers
     /// Arena layout: bounds, the river line that splits the halves and the two lanes.
     /// Player half is BELOW the river (y &lt; riverY), enemy half is ABOVE it.
     /// </summary>
-    public class Arena : MonoBehaviour
+    [AutoStaticsCleanup]
+    public partial class Arena : MonoBehaviour
     {
         public static Arena Instance { get; private set; }
 
