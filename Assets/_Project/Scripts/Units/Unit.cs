@@ -17,6 +17,8 @@ namespace ArcaneTowers
         public static readonly int AttackParam = Animator.StringToHash("Attack");
 
         [SerializeField] private Animator animator;
+        [Tooltip("Optional AnimatorController override for Enemy-team units (e.g. Red Units).")]
+        [SerializeField] private RuntimeAnimatorController enemyAnimatorController;
         [SerializeField] private SpriteRenderer bodyRenderer;
         [Tooltip("Optional marker (e.g. a ring under the unit) tinted with the team color.")]
         [SerializeField] private SpriteRenderer teamMarker;
@@ -41,6 +43,9 @@ namespace ArcaneTowers
             Health.Init(team, data.IsFlying ? TargetKind.Air : TargetKind.Ground, data.MaxHp, destroyOnDeath: true);
             Movement.Init(this, lane);
             Combat.Init(this);
+
+            if (team == Team.Enemy && animator != null && enemyAnimatorController != null)
+                animator.runtimeAnimatorController = enemyAnimatorController;
 
             if (teamMarker != null) teamMarker.color = team == Team.Player ? playerColor : enemyColor;
         }

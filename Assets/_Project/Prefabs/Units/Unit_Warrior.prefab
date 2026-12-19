@@ -93,6 +93,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Unit
   animator: {fileID: 7822254364264750964}
+  enemyAnimatorController: {fileID: 9100000, guid: 48fd62e967d3ab5d1975c574206a39cc, type: 2}
   bodyRenderer: {fileID: 123401745433867943}
   teamMarker: {fileID: 8159539259890892876}
   playerColor: {r: 0.3, g: 0.6, b: 1, a: 1}
@@ -107,7 +108,7 @@ Animator:
   m_GameObject: {fileID: 1547672787215656559}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 525616800490e91ce802a5aca9d32d74, type: 2}
+  m_Controller: {fileID: 9100000, guid: da6f034c526068b42b699afdd3186f14, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -231,7 +232,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: c8801e11c77fbc4ddba23a23b518d779, type: 3}
+  m_Sprite: {fileID: 7384290322352760091, guid: 155f1c9d892b5603587340db0ebf5896, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

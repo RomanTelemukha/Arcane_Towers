@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_Drone
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UnitData
   displayName: Drone
-  icon: {fileID: 21300000, guid: 181d777e775131210ae92db2846044bf, type: 3}
+  icon: {fileID: 4723107735738678597, guid: 61d01f4e5d80869918e84baca05fc705, type: 3}
   cost: 4
   description: Fast flying unit ignored by ground-only troops.
   playSfx: {fileID: 0}
