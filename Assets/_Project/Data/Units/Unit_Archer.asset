@@ -16,7 +16,7 @@ MonoBehaviour:
   icon: {fileID: 7257567913506708742, guid: cc0d25a298f4a027aa6873aaace659f4, type: 3}
   cost: 3
   description: Ranged unit that attacks both ground and air targets.
-  playSfx: {fileID: 0}
+  playSfx: {fileID: 8300000, guid: e02e20b08bc3adb959fc41fe51c4acf0, type: 3}
   prefab: {fileID: 1876730445770722717, guid: 85daea7ec04aa8e158adc01bf9e1ead6, type: 3}
   count: 1
   maxHp: 300
@@ -28,4 +28,4 @@ MonoBehaviour:
   isFlying: 0
   canTarget: 7
   projectilePrefab: {fileID: 4596139776220558005, guid: 96445d5415826e90195ce86fa5189625, type: 3}
-  attackSfx: {fileID: 0}
+  attackSfx: {fileID: 8300000, guid: 9ea17102d0482bbb1a9ddc3103453543, type: 3}

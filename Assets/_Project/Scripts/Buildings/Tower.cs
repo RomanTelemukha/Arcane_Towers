@@ -69,7 +69,7 @@ namespace ArcaneTowers
 
             Vector2 origin = firePoint != null ? firePoint.position : transform.position;
             Projectile.Fire(projectilePrefab, origin, target, damage);
-            AudioManager.PlaySfx(attackSfx);
+            AudioManager.PlaySfx(attackSfx, 0.45f);
             cooldownTimer = attackCooldown;
         }
 

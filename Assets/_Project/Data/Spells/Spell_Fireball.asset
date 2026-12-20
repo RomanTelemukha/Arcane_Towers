@@ -16,7 +16,7 @@ MonoBehaviour:
   icon: {fileID: -24568505368720062, guid: 6d1fcfe6bbcc99fc885c8c2dc31c21dd, type: 3}
   cost: 4
   description: Deals area damage to all enemy units and buildings.
-  playSfx: {fileID: 0}
+  playSfx: {fileID: 8300000, guid: 78a45a6d64fe6e630899cb4d875d5ec9, type: 3}
   effect: 0
   radius: 2
   amount: 350

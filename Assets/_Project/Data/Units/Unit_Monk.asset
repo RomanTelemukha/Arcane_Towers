@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: abd4b5d8152ca487180bf66ac15ca230, type: 3}
-  m_Name: Unit_Drone
+  m_Name: Unit_Monk
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UnitData
-  displayName: Drone
+  displayName: Monk
   icon: {fileID: 4723107735738678597, guid: 61d01f4e5d80869918e84baca05fc705, type: 3}
   cost: 4
   description: Fast flying unit ignored by ground-only troops.
-  playSfx: {fileID: 0}
+  playSfx: {fileID: 8300000, guid: e02e20b08bc3adb959fc41fe51c4acf0, type: 3}
   prefab: {fileID: 8431933732504256687, guid: 66ec9a2f5460ccc4ba3116dff5eacff5, type: 3}
   count: 1
   maxHp: 250
@@ -28,4 +28,4 @@ MonoBehaviour:
   isFlying: 1
   canTarget: 5
   projectilePrefab: {fileID: 4596139776220558005, guid: 96445d5415826e90195ce86fa5189625, type: 3}
-  attackSfx: {fileID: 0}
+  attackSfx: {fileID: 8300000, guid: 18a9e62ae00c5b49da8188135409f6bd, type: 3}

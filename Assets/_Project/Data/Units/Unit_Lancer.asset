@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: abd4b5d8152ca487180bf66ac15ca230, type: 3}
-  m_Name: Unit_Golem
+  m_Name: Unit_Lancer
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UnitData
-  displayName: Golem
+  displayName: Lancer
   icon: {fileID: -594197781322936934, guid: 43b5078e5d4f82b63bdbd721cafcd276, type: 3}
   cost: 5
   description: High HP tank that targets only buildings.
-  playSfx: {fileID: 0}
+  playSfx: {fileID: 8300000, guid: 07dc4c31c4c01b9588c04901be0436d4, type: 3}
   prefab: {fileID: 7316751113627936913, guid: 8ff92536f36849bd2b5cfe8dcedd5fff, type: 3}
   count: 1
   maxHp: 2500
@@ -28,4 +28,4 @@ MonoBehaviour:
   isFlying: 0
   canTarget: 4
   projectilePrefab: {fileID: 0}
-  attackSfx: {fileID: 0}
+  attackSfx: {fileID: 8300000, guid: b33a30d0527ac87398c90b64221caf1e, type: 3}

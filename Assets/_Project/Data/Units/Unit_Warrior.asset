@@ -16,7 +16,7 @@ MonoBehaviour:
   icon: {fileID: 7384290322352760091, guid: 155f1c9d892b5603587340db0ebf5896, type: 3}
   cost: 3
   description: Melee ground unit with balanced HP and damage.
-  playSfx: {fileID: 0}
+  playSfx: {fileID: 8300000, guid: e02e20b08bc3adb959fc41fe51c4acf0, type: 3}
   prefab: {fileID: 563517011312095101, guid: cbc494f8ac06e2d33b475d72d910e465, type: 3}
   count: 1
   maxHp: 700
@@ -28,4 +28,4 @@ MonoBehaviour:
   isFlying: 0
   canTarget: 5
   projectilePrefab: {fileID: 0}
-  attackSfx: {fileID: 0}
+  attackSfx: {fileID: 8300000, guid: 4b05b826535694523a250e588630568b, type: 3}

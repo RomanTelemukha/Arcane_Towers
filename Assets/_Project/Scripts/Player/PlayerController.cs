@@ -28,6 +28,7 @@ namespace ArcaneTowers
         {
             SelectedIndex = SelectedIndex == handIndex ? -1 : handIndex;
             SelectionChanged?.Invoke(SelectedIndex);
+            AudioManager.PlayUiClick();
         }
 
         private void Update()
@@ -43,6 +44,10 @@ namespace ArcaneTowers
             {
                 SelectedIndex = -1;
                 SelectionChanged?.Invoke(SelectedIndex);
+            }
+            else
+            {
+                AudioManager.PlayUiError();
             }
         }
     }

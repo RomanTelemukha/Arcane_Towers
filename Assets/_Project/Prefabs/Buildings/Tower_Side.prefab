@@ -350,7 +350,7 @@ MonoBehaviour:
   canTarget: 3
   projectilePrefab: {fileID: 4596139776220558005, guid: 96445d5415826e90195ce86fa5189625, type: 3}
   firePoint: {fileID: 4783375666710958554}
-  attackSfx: {fileID: 0}
+  attackSfx: {fileID: 8300000, guid: 100cb0ca16ba6b387aa6bcefa5357905, type: 3}
   intactVisual: {fileID: 4334702840098329412}
   ruinsVisual: {fileID: 4364172671350714523}
 --- !u!1 &5243889885307433382

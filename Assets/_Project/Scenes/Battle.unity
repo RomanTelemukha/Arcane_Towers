@@ -11417,9 +11417,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.AudioManager
   musicSource: {fileID: 240168202}
   sfxSource: {fileID: 849866361}
-  battleMusic: {fileID: 0}
-  victoryClip: {fileID: 0}
-  defeatClip: {fileID: 0}
+  musicVolume: 0.28
+  sfxVolume: 0.25
+  sameClipCooldown: 0.12
+  battleMusic: {fileID: 8300000, guid: 8317174d7928195a2a752455d29e1c51, type: 3}
+  victoryClip: {fileID: 8300000, guid: 91a20ef014f92b40c8a3e650240bcb50, type: 3}
+  defeatClip: {fileID: 8300000, guid: a7ba9f8754b1bf9aeb6bfb91af9cc8e4, type: 3}
+  finalMinuteClip: {fileID: 8300000, guid: 401ecb292e8bbdf0f9407f9abb4350cf, type: 3}
+  uiClickClips:
+  - {fileID: 8300000, guid: af7a41a7d15a528f6bda617c6373f9ef, type: 3}
+  - {fileID: 8300000, guid: 8647b61251033b4f8ac4eb68ecdff918, type: 3}
+  - {fileID: 8300000, guid: 1a11d2bf945a37693a06cd2eb3083dc9, type: 3}
+  uiErrorClips:
+  - {fileID: 8300000, guid: a7ba9f8754b1bf9aeb6bfb91af9cc8e4, type: 3}
+  - {fileID: 8300000, guid: a291b9bff241bca8e8d412e692a9ac64, type: 3}
+  - {fileID: 8300000, guid: 3998bb567638307b4b1ee23da223721c, type: 3}
+  towerDestroyedClips:
+  - {fileID: 8300000, guid: 6f83bf0012fc82e378e16258bbe52872, type: 3}
+  - {fileID: 8300000, guid: 53ee76eff176e4687b78d233fa07f660, type: 3}
+  - {fileID: 8300000, guid: 11028b7c661db3239aaf67d60e511e01, type: 3}
 --- !u!114 &1935087281
 MonoBehaviour:
   m_ObjectHideFlags: 0
