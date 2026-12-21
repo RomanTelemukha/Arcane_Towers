@@ -76,6 +76,13 @@ namespace ArcaneTowers
             {
                 Movement.MoveTo(target.transform.position);
             }
+
+            if (bodyRenderer != null)
+            {
+                bodyRenderer.sortingOrder = Data.IsFlying
+                    ? 14
+                    : 5 + Mathf.Clamp(Mathf.RoundToInt((8f - transform.position.y) * 0.5f), 0, 8);
+            }
         }
 
         public void FaceTowards(Vector2 point)

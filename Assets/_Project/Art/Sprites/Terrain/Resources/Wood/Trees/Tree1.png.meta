@@ -128,7 +128,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 256
+        width: 192
         height: 256
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -148,9 +148,9 @@ TextureImporter:
       name: Tree1_1
       rect:
         serializedVersion: 2
-        x: 256
+        x: 192
         y: 0
-        width: 256
+        width: 192
         height: 256
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -170,9 +170,9 @@ TextureImporter:
       name: Tree1_2
       rect:
         serializedVersion: 2
-        x: 512
+        x: 384
         y: 0
-        width: 256
+        width: 192
         height: 256
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -192,9 +192,9 @@ TextureImporter:
       name: Tree1_3
       rect:
         serializedVersion: 2
-        x: 768
+        x: 576
         y: 0
-        width: 256
+        width: 192
         height: 256
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -214,9 +214,9 @@ TextureImporter:
       name: Tree1_4
       rect:
         serializedVersion: 2
-        x: 1024
+        x: 768
         y: 0
-        width: 256
+        width: 192
         height: 256
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -236,9 +236,9 @@ TextureImporter:
       name: Tree1_5
       rect:
         serializedVersion: 2
-        x: 1280
+        x: 960
         y: 0
-        width: 256
+        width: 192
         height: 256
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -250,6 +250,50 @@ TextureImporter:
       bones: []
       spriteID: 429e8fd498fca9d70800000000000000
       internalID: 9050774589780060452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tree1_6
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 192
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a6b020b7fe2088088d5abc43be706d0
+      internalID: 587409076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tree1_7
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 192
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90c5048b06a2eb1b283727f29f509e12
+      internalID: 1498556686
       vertices: []
       indices: 
       edges: []
@@ -274,6 +318,8 @@ TextureImporter:
       Tree1_3: 3940409226945107963
       Tree1_4: -9130447484784962851
       Tree1_5: 9050774589780060452
+      Tree1_6: 587409076
+      Tree1_7: 1498556686
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

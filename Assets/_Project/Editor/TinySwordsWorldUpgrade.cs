@@ -173,6 +173,16 @@ namespace ArcaneTowers.Editor
                 return true;
             }
 
+            // Tall pine trees (Tree1.png, Tree2.png are 1536x256 = 8 frames of 192x256)
+            if ((assetPath.EndsWith("/Tree1.png", StringComparison.OrdinalIgnoreCase)
+                 || assetPath.EndsWith("/Tree2.png", StringComparison.OrdinalIgnoreCase))
+                && w == 1536 && h == 256)
+            {
+                SliceGrid(importer, w, h, 192, 256, Path.GetFileNameWithoutExtension(assetPath));
+                importer.SaveAndReimport();
+                return true;
+            }
+
             // Multi-frame horizontal strips (Particle FX, Trees, Bushes, Water Foam, Water Rocks, etc.)
             bool isHorizontalStrip =
                 w > h && w % h == 0

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2173998247647673468}
   - component: {fileID: 1214102198126433176}
   - component: {fileID: 148268039939289950}
+  - component: {fileID: 5711734584403445473}
   m_Layer: 0
   m_Name: Tower_Fortress
   m_TagString: Untagged
@@ -51,7 +52,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Health
   bodyRadius: 1
-  deathVfx: {fileID: 0}
+  deathVfx: {fileID: 6403352339231865805, guid: ee20c3a7874204038a0ba712fc815c19, type: 3}
   deathSfx: {fileID: 0}
 --- !u!114 &148268039939289950
 MonoBehaviour:
@@ -77,6 +78,29 @@ MonoBehaviour:
   attackSfx: {fileID: 8300000, guid: 100cb0ca16ba6b387aa6bcefa5357905, type: 3}
   intactVisual: {fileID: 8520960178621927777}
   ruinsVisual: {fileID: 4054633528098706946}
+--- !u!114 &5711734584403445473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1704997449846729676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67fc116f2c717cfffa4f0c1984616108, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.CombatFeedback
+  targetRenderer: {fileID: 2727627950142898088}
+  punchTarget: {fileID: 360145750260840548}
+  isBuilding: 1
+  numberOffsetY: 1.05
+  spawnVfx: {fileID: 0}
+  hitSparkVfx: {fileID: 8812303488836860705, guid: 17adea92273b4752d8d3db47eee9ff59, type: 3}
+  ruinsFireVfx: {fileID: 8552977110008742816, guid: 459914e67cde95d07834b9bfe842cf15, type: 3}
+  damageFlashColor: {r: 1, g: 0.42, b: 0.38, a: 1}
+  healFlashColor: {r: 0.45, g: 1, b: 0.55, a: 1}
+  flashDuration: 0.11
+  punchDuration: 0.14
 --- !u!1 &4054633528098706946
 GameObject:
   m_ObjectHideFlags: 0

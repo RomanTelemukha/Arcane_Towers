@@ -27,6 +27,8 @@ namespace ArcaneTowers
         public bool IsDead => CurrentHp <= 0;
 
         public event System.Action<Health> Changed;
+        public event System.Action<int> Damaged;
+        public event System.Action<int> Healed;
         public event System.Action<Health> Died;
 
         private bool destroyOnDeath;
@@ -50,6 +52,7 @@ namespace ArcaneTowers
 
             CurrentHp = Mathf.Max(0, CurrentHp - amount);
             Changed?.Invoke(this);
+            Damaged?.Invoke(amount);
 
             if (IsDead) Die();
         }
@@ -58,8 +61,11 @@ namespace ArcaneTowers
         {
             if (IsDead || amount <= 0) return;
 
+            int before = CurrentHp;
             CurrentHp = Mathf.Min(MaxHp, CurrentHp + amount);
+            int gained = CurrentHp - before;
             Changed?.Invoke(this);
+            if (gained > 0) Healed?.Invoke(gained);
         }
 
         private void Die()

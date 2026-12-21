@@ -15,10 +15,15 @@ namespace ArcaneTowers
         [SerializeField] private Transform fill;
         [SerializeField] private TMP_Text hpText;
         [SerializeField] private bool hideWhenFull;
+        [SerializeField] private Color playerFillColor = new(0.24f, 0.84f, 0.36f, 1f);
+        [SerializeField] private Color enemyFillColor = new(0.92f, 0.24f, 0.24f, 1f);
+
+        private SpriteRenderer fillRenderer;
 
         private void Awake()
         {
             if (health == null) health = GetComponentInParent<Health>();
+            if (fill != null) fillRenderer = fill.GetComponent<SpriteRenderer>();
         }
 
         private void OnEnable() => health.Changed += Refresh;
@@ -30,6 +35,7 @@ namespace ArcaneTowers
             float ratio = h.MaxHp > 0 ? (float)h.CurrentHp / h.MaxHp : 0f;
 
             if (fill != null) fill.localScale = new Vector3(ratio, 1f, 1f);
+            if (fillRenderer != null) fillRenderer.color = h.Team == Team.Player ? playerFillColor : enemyFillColor;
             if (hpText != null) hpText.text = h.CurrentHp.ToString();
 
             bool visible = !h.IsDead && !(hideWhenFull && ratio >= 1f);

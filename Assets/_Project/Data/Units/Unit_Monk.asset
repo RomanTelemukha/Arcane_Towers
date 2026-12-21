@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unit_Monk
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UnitData
   displayName: Monk
-  icon: {fileID: 4723107735738678597, guid: 61d01f4e5d80869918e84baca05fc705, type: 3}
+  icon: {fileID: 21300000, guid: 03ae68b40328f637a9e068cc1d9c2014, type: 3}
   cost: 4
   description: Fast flying unit ignored by ground-only troops.
   playSfx: {fileID: 8300000, guid: e02e20b08bc3adb959fc41fe51c4acf0, type: 3}
